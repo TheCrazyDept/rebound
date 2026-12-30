@@ -1,5 +1,7 @@
 # Which missing positions must a fixed export resolve?
 
+[REBOUND](README.md) · [Guide](USAGE.md) · [Count bounds](PROOF.md) · [Fixed request](ESSENTIAL.md) · [Short explanations](INFLUENCE.md)
+
 `essential(runs, duration=60)` returns a list of sorted, merged, half-open intervals. These are exactly the unresolved positions needed to guarantee the **unrestricted number of uninterrupted qualifying runs** is known, no matter which binary answers a second source returns. This applies only to the strict definition, where a single non-low ends a run. Use the same finite-window and equal-unit conventions as PROOF.md. It does not guarantee timing, identities, durations, support from observed lows, or counts using a different recovery rule.
 
 A fixed request is selected before any of the answers are seen. An adaptive process can sometimes stop earlier after seeing specific answers. Re-exporting cannot restore information that was never available. The result concerns the binary recorded stream, not physiology outside that model.
@@ -30,3 +32,5 @@ The right edge has the same rule applied in reverse. When edge regions overlap, 
 In the short word `L?LL?L` with m = 2, the middle LL always qualifies and neither flank has room for another qualifying run plus a separator. No gap is essential. With m = 4, both unknown positions are essential. With m = 60, two 60-unit low runs separated by one unknown require exactly that one unit to be resolved. The unknown can join two runs or keep them apart.
 
 Use `REBOUND_EXHAUSTIVE=1 python3 -B test_essential.py` to compare to literal one-position flips over all ternary words of length 0 to 9 and durations from 1 to one more than the word length. For each input the test additionally checks that every possible return pattern on the proposed set determines exactly one count. These are tests of a discrete claim without patient data.
+
+[Next — Short explanations →](INFLUENCE.md) · [The research evidence](research/audit.md)

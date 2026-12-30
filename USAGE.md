@@ -1,10 +1,12 @@
 # Running REBOUND locally
 
-Use Python 3.10+ with the standard library. The examples are mathematical fixtures. Never use the output to adjust alarms, care or oxygen delivery.
+[REBOUND](README.md) · [How the audit works](research/audit.md) · [Mathematical proof](PROOF.md)
+
+**Research software, not a clinical decision-making tool.** Use Python 3.10+ with the standard library. The examples are mathematical fixtures. Never use the output to adjust alarms, care or oxygen delivery.
 
 ## Three minutes with a mathematical fixture
 
-In this directory run the following commands. With the standalone file substitute its path for rebound.py.
+Download and extract the [v0.1.0 source](https://github.com/TheCrazyDept/rebound/archive/refs/tags/v0.1.0.zip) or use a checkout. Run these commands from the root. The [standalone download](https://github.com/TheCrazyDept/rebound/releases/tag/v0.1.0) also runs the demo without a checkout. Substitute its path for `rebound.py`. The CSV files are in the [examples directory](examples/).
 
 ```sh
 python3 rebound.py demo
@@ -43,11 +45,18 @@ For a pipeline, put this directory on the Python import path, or add the .pyz to
 
 ## Inspect and verify
 
-See PROOF.md and ESSENTIAL.md for the two central arguments. The optional small logical explanation routine in influence.py is limited to 512 units and 12 unknowns. It is separate from the scalable fixed request. See INFLUENCE.md. To test the source in this directory use a normal interpreter with assertions enabled.
+See [PROOF.md](PROOF.md) and [ESSENTIAL.md](ESSENTIAL.md) for the two central arguments. The optional small logical explanation routine in influence.py is limited to 512 units and 12 unknowns. It is separate from the scalable fixed request. See [INFLUENCE.md](INFLUENCE.md). To test the source in this directory use a normal interpreter with assertions enabled.
 
 ```sh
 python3 -B -m unittest discover -v
+python3 build.py
+python3 -I -S dist/rebound.pyz demo
+python3 -I -B check_ranges.py dist/rebound.pyz
 REBOUND_EXHAUSTIVE=1 python3 -B -m unittest discover -v
 ```
 
 The source package contains only software and abstract tests. A future adopter should first reproduce local endpoint semantics on known recordings, validate a paired original and export under institutional governance and compare against their existing process. No independent adoption or bedside benefit has been demonstrated.
+
+The [comparison script](check_ranges.py) imports the supplied archive. Use only a build you trust. The [hourly uncertainty study](research/uncertainty/README.md) has its own tests and is separate from the versioned oxygen program.
+
+[Compare against your own archive](CONTINUE.md) · [Return to REBOUND](README.md)

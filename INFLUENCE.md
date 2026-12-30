@@ -1,5 +1,7 @@
 # Which missing part is worth checking?
 
+[REBOUND](README.md) · [Guide](USAGE.md) · [Count bounds](PROOF.md) · [Fixed request](ESSENTIAL.md) · [Short explanations](INFLUENCE.md)
+
 Use `influence(runs, duration=60, recovery=1)` from `influence.py` on a short block described in PROOF.md. The units, edge convention and event definition are identical. Include the whole block between two confirmed recoveries unless explicitly analysing a clipped recording. Taking a convenient slice around one gap could change whether an episode qualifies. Offsets are zero-based within this input. Add the block start offset for the equivalent recording position.
 
 The input can have up to 12 unresolved units among at most 512 total units. Larger inputs raise ValueError. The limits apply to this diagnostic only. The compressed count calculation handles much larger windows. Do not use a different cadence merely to get past the limit.
@@ -26,3 +28,5 @@ With k unresolved units there are 2 to the power k completions. The proof recurs
 ## Checks
 
 Run `python3 -B test_influence.py` next to the component. Independent literal enumeration checked 9,837 short input/setting combinations, all ternary sequences from length zero to six and duration and recovery each one through three. The reference tries every possible partial proof and every interval with all of its replies. It also checks explicit refusal and an input exactly at both limits. These are software fixtures only.
+
+[Next — Run the examples →](USAGE.md) · [The research evidence](research/audit.md)

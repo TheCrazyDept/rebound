@@ -1,5 +1,7 @@
 # What the missing parts can change
 
+[REBOUND](README.md) · [Guide](USAGE.md) · [Count bounds](PROOF.md) · [Fixed request](ESSENTIAL.md) · [Short explanations](INFLUENCE.md)
+
 This is a discrete counting argument. It makes no assumptions about likely physiology, care, averaging or the probability of a missing reading. A feasible completion means a binary sequence allowed by this model. No missing reading is recovered.
 
 ## Definitions
@@ -38,3 +40,5 @@ Any completion with a first counted episode must reach its qualifying low no ear
 Run `python3 -B test_bounds.py` for compact checks or `REBOUND_EXHAUSTIVE=1 python3 -B test_bounds.py` for all ternary words of length 0 through 8 crossed with m = 1 through 5 and r = 1 through 3. A separate brute-force counter groups literal low indices. The expanded suite passed 147,615 input/setting combinations, 1,310,715 complete classifications and 738,075 witnesses. It also tested edge cases, fragmented runs, malformed inputs and a gap of 10 to the power 15 units without expanding the gap. None of these tests is patient evidence.
 
 This argument specialises established streams-with-gaps and finite-state reasoning. [Leucker et al., 2019](https://doi.org/10.1007/978-3-030-32079-9_16) address propagation of imprecise events and gaps. [Demassey et al., 2006](https://hanalog.ca/wp-content/uploads/2016/09/DPR_CostReg.pdf) give a general framework for sequence constraints and costs. Neither reference is a clinical validation. No priority claim is made for the counting theorem or implementation. Clinical use and treatment decisions are outside scope.
+
+[Next — Minimum fixed request →](ESSENTIAL.md) · [The research evidence](research/audit.md)
