@@ -1,0 +1,26 @@
+# Allowlist the public project. Keep private inputs in a different directory.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/USAGE.md
+!/ESSENTIAL.md
+!/PROOF.md
+!/INFLUENCE.md
+!/LICENSE
+!/LICENSE.md
+!/bounds.py
+!/essential.py
+!/influence.py
+!/rebound.py
+!/restricted.py
+!/build.py
+!/check_ranges.py
+!/test_bounds.py
+!/test_essential.py
+!/test_influence.py
+!/test_rebound.py
+!/examples/
+!/examples/answer.csv
+!/examples/example.csv
+!/examples/reference.csv

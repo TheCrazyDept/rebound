@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.md text eol=lf
+# The request ID includes the exact source bytes, including line endings.
+examples/*.csv -text
